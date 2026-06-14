@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Айбек — Әскери Зейнетке Шығу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+:root {
+  --green-dark: #163d26;
+  --green-mid: #1e5233;
+  --gold: #b8922a;
+  --gold-light: #d4aa4a;
+  --gold-pale: #f0dfa0;
+  --cream: #faf8f2;
+  --white: #ffffff;
+  --text-dark: #0f2a1a;
+}
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #0a1a0f;
+  overflow-x: hidden;
+}
+ 
+/* ── NAV DOTS ── */
+.nav-dots {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(180,146,42,0.35);
+  border: 1.5px solid var(--gold-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.nav-dot.active {
+  background: var(--gold-light);
+  transform: scale(1.5);
+}
+ 
+/* ── SHARED PAGE ── */
+.page {
+  width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+/* ── TOP CORNER BRUSH ── */
+.corner-tl {
+  position: absolute;
+  top: 0; left: 0;
+  width: 55%;
+  height: 38%;
+  background: radial-gradient(ellipse at top left, var(--green-mid) 0%, var(--green-dark) 50%, transparent 80%);
+  pointer-events: none;
+}
+.corner-tr {
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%;
+  height: 30%;
+  background: radial-gradient(ellipse at top right, var(--green-mid) 0%, transparent 70%);
+  pointer-events: none;
+}
+.corner-bl {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 38%;
+  height: 28%;
+  background: radial-gradient(ellipse at bottom left, var(--green-dark) 0%, transparent 70%);
+  pointer-events: none;
+}
+.corner-br {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 55%;
+  height: 38%;
+  background: radial-gradient(ellipse at bottom right, var(--green-mid) 0%, var(--green-dark) 45%, transparent 80%);
+  pointer-events: none;
+}
+ 
+/* Gold shimmer line */
+.shimmer-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(160deg, transparent 40%, rgba(180,146,42,0.18) 60%, rgba(212,170,74,0.08) 80%, transparent 100%);
+  pointer-events: none;
+}
+.shimmer-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 180px;
+  background: linear-gradient(340deg, transparent 40%, rgba(180,146,42,0.15) 60%, rgba(212,170,74,0.06) 80%, transparent 100%);
+  pointer-events: none;
+}
+ 
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 300px;
+  margin: 4px auto;
+}
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.divider-diamond {
+  width: 6px; height: 6px;
+  background: var(--gold-light);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+ 
+/* ── ORNAMENT ── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.orn-wing {
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.orn-wing.right {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.orn-center {
+  width: 8px; height: 8px;
+  border: 1.5px solid var(--gold-light);
+  transform: rotate(45deg);
+  position: relative;
+}
+.orn-center::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--gold-light);
+}
+ 
+/* ── FADE IN ── */
+.fi {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.fi.v { opacity: 1; transform: none; }
+.fi:nth-child(2) { transition-delay: 0.1s; }
+.fi:nth-child(3) { transition-delay: 0.2s; }
+.fi:nth-child(4) { transition-delay: 0.3s; }
+.fi:nth-child(5) { transition-delay: 0.4s; }
+.fi:nth-child(6) { transition-delay: 0.5s; }
+ 
+/* ══════════════════════════════
+   PAGE 1
+══════════════════════════════ */
+#p1 { background: var(--cream); }
+.p1-inner {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 100px 40px;
+  gap: 0;
+  width: 100%;
+}
+.p1-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.p1-name {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(4.5rem, 18vw, 8rem);
+  font-weight: 400;
+  color: var(--text-dark);
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+}
+.p1-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.75rem, 3vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  line-height: 2.4;
+}
+/* star badge */
+.star-ring {
+  width: 90px; height: 90px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 28px auto;
+  position: relative;
+}
+.star-ring::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(180,146,42,0.35);
+  border-radius: 50%;
+}
+.star-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--gold);
+}
+ 
+/* ══════════════════════════════
+   PAGE 2
+══════════════════════════════ */
+#p2 { background: var(--white); }
+.p2-inner {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 40px;
+  gap: 20px;
+  width: 100%;
+  max-width: 520px;
+}
+.p2-greeting {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  color: var(--text-dark);
+  line-height: 1.9;
+  font-weight: 400;
+}
+.p2-greeting span {
+  display: block;
+  color: var(--green-mid);
+  font-size: 0.85em;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+ 
+/* ══════════════════════════════
+   PAGE 3
+══════════════════════════════ */
+#p3 { background: var(--cream); }
+.p3-inner {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 40px;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+}
+.p3-you {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.p3-who {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(2.8rem, 12vw, 5rem);
+  color: var(--text-dark);
+  line-height: 1;
+}
+.p3-body {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(1.1rem, 4.5vw, 1.55rem);
+  color: var(--green-dark);
+  line-height: 1.85;
+  margin-top: 6px;
+}
+ 
+/* ══════════════════════════════
+   PAGE 4
+══════════════════════════════ */
+#p4 { background: var(--white); }
+.p4-inner {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 40px;
+  gap: 16px;
+  width: 100%;
+}
+.p4-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.p4-date-block {
+  background: var(--text-dark);
+  color: var(--cream);
+  padding: 32px 52px;
+  border-radius: 2px;
+  position: relative;
+  margin: 8px 0;
+}
+.p4-date-block::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.p4-day {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(3.5rem, 14vw, 6rem);
+  line-height: 1;
+  color: var(--gold-light);
+}
+.p4-month {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(240,223,160,0.7);
+  margin-top: 4px;
+}
+.p4-year {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: rgba(240,223,160,0.5);
+  margin-top: 2px;
+}
+.p4-time {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  color: var(--text-dark);
+  letter-spacing: 4px;
+}
+.p4-time-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+ 
+/* ══════════════════════════════
+   PAGE 5
+══════════════════════════════ */
+#p5 { background: var(--cream); }
+.p5-inner {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 40px;
+  gap: 14px;
+  width: 100%;
+  max-width: 480px;
+}
+.p5-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.p5-city {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  color: var(--text-dark);
+  line-height: 1;
+}
+.p5-venue {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  color: var(--green-mid);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.p5-hall {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.75rem, 3vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 4px;
+}
+.pin-icon {
+  width: 40px; height: 40px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+ 
+/* ══════════════════════════════
+   PAGE 6
+══════════════════════════════ */
+#p6 { background: var(--white); }
+.p6-inner {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 40px;
+  gap: 16px;
+  width: 100%;
+  max-width: 480px;
+}
+.p6-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.p6-names {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(2.8rem, 12vw, 5rem);
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+.p6-invite {
+  font-family: 'Tenor Sans', serif;
+  font-size: clamp(1.1rem, 4.5vw, 1.55rem);
+  color: var(--green-mid);
+  line-height: 1.85;
+  margin-top: 8px;
+}
+ 
+/* ── RESPONSIVE ── */
+@media (max-width: 420px) {
+  .nav-dots { right: 8px; }
+  .p4-date-block { padding: 24px 36px; }
+}
+</style>
+</head>
+<body>
+ 
+<nav class="nav-dots">
+  <div class="nav-dot active" onclick="goTo('p1')"></div>
+  <div class="nav-dot" onclick="goTo('p2')"></div>
+  <div class="nav-dot" onclick="goTo('p3')"></div>
+  <div class="nav-dot" onclick="goTo('p4')"></div>
+  <div class="nav-dot" onclick="goTo('p5')"></div>
+  <div class="nav-dot" onclick="goTo('p6')"></div>
+</nav>
+ 
+<!-- ═══════ PAGE 1 ═══════ -->
+<section class="page" id="p1">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="shimmer-top"></div>
+  <div class="shimmer-bottom"></div>
+  <div class="p1-inner">
+    <div class="fi p1-tag">Салтанатты шара</div>
+    <div class="fi p1-name">Айбек</div>
+    <div class="fi">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+    <div class="fi p1-label">
+      Әскери<br>зейнетке шығу
+    </div>
+    <div class="fi star-ring">
+      <span class="star-icon">★</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════ PAGE 2 ═══════ -->
+<section class="page" id="p2">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="shimmer-top"></div>
+  <div class="shimmer-bottom"></div>
+  <div class="p2-inner">
+    <div class="fi ornament">
+      <div class="orn-wing"></div>
+      <div class="orn-center"></div>
+      <div class="orn-wing right"></div>
+    </div>
+    <div class="fi p2-greeting">
+      <span>Шақыру</span>
+      Құрметті<br>
+      ағайын-туыс,<br>
+      бауырлар,<br>
+      құда-жекжат,<br>
+      нағашылар,<br>
+      дос-жаран,<br>
+      әріптестер,<br>
+      көршілер!
+    </div>
+    <div class="fi">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════ PAGE 3 ═══════ -->
+<section class="page" id="p3">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="shimmer-top"></div>
+  <div class="shimmer-bottom"></div>
+  <div class="p3-inner">
+    <div class="fi ornament">
+      <div class="orn-wing"></div>
+      <div class="orn-center"></div>
+      <div class="orn-wing right"></div>
+    </div>
+    <div class="fi p3-you">Сіз(дер)ді</div>
+    <div class="fi p3-who">Айбектің</div>
+    <div class="fi">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+    <div class="fi p3-body">
+      әскери зейнетке шығу тойына<br>
+      арналған салтанатты<br>
+      ақ дастарханымыздың<br>
+      қадірлі қонағы болуға<br>
+      шақырамыз!
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════ PAGE 4 ═══════ -->
+<section class="page" id="p4">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="shimmer-top"></div>
+  <div class="shimmer-bottom"></div>
+  <div class="p4-inner">
+    <div class="fi ornament">
+      <div class="orn-wing"></div>
+      <div class="orn-center"></div>
+      <div class="orn-wing right"></div>
+    </div>
+    <div class="fi p4-label">Той салтанаты</div>
+    <div class="fi p4-date-block">
+      <div class="p4-day">01</div>
+      <div class="p4-month">Тамыз · August</div>
+      <div class="p4-year">2026</div>
+    </div>
+    <div class="fi">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+    <div class="fi p4-time">18:00</div>
+    <div class="fi p4-time-label">Бастау уақыты</div>
+  </div>
+</section>
+ 
+<!-- ═══════ PAGE 5 ═══════ -->
+<section class="page" id="p5">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="shimmer-top"></div>
+  <div class="shimmer-bottom"></div>
+  <div class="p5-inner">
+    <div class="fi ornament">
+      <div class="orn-wing"></div>
+      <div class="orn-center"></div>
+      <div class="orn-wing right"></div>
+    </div>
+    <div class="fi p5-label">Мекен-жайымыз</div>
+    <div class="fi pin-icon">◈</div>
+    <div class="fi p5-city">Аягөз қаласы</div>
+    <div class="fi">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+    <div class="fi p5-venue">«Төрехан»<br>мейрамханасы</div>
+    <div class="fi p5-hall">Кіші зал</div>
+  </div>
+</section>
+ 
+<!-- ═══════ PAGE 6 ═══════ -->
+<section class="page" id="p6">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="shimmer-top"></div>
+  <div class="shimmer-bottom"></div>
+  <div class="p6-inner">
+    <div class="fi ornament">
+      <div class="orn-wing"></div>
+      <div class="orn-center"></div>
+      <div class="orn-wing right"></div>
+    </div>
+    <div class="fi p6-label">Той иелері</div>
+    <div class="fi p6-names">Айбек<br>&amp;<br>Асем</div>
+    <div class="fi">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+    <div class="fi p6-invite">
+      Келіңіздер,<br>
+      қуанышымызға<br>
+      ортақ болыңыздар!
+    </div>
+  </div>
+</section>
+ 
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+ 
+// Fade-in observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.fi').forEach(el => el.classList.add('v'));
+    }
+  });
+}, { threshold: 0.25 });
+ 
+document.querySelectorAll('.page').forEach(p => obs.observe(p));
+ 
+// Nav dot active state
+const pages = document.querySelectorAll('.page');
+const dots = document.querySelectorAll('.nav-dot');
+ 
+const dotObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = Array.from(pages).indexOf(e.target);
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[i]) dots[i].classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+ 
+pages.forEach(p => dotObs.observe(p));
+</script>
+</body>
+</html>
